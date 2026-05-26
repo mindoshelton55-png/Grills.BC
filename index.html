@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRILLS BC - Menu Digital</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #0d0d0d;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      header {
+        background: linear-gradient(to right, #000, #111);
+        padding: 40px 20px;
+        text-align: center;
+        border-bottom: 3px solid #ff1e1e;
+      }
+
+      .logo {
+        width: 180px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 55px;
+        color: #fff;
+        letter-spacing: 3px;
+        text-shadow: 0 0 20px red;
+      }
+
+      .slogan {
+        color: #ff3c3c;
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .hero {
+        background: url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1400&auto=format&fit=crop")
+          center/cover;
+        height: 380px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h2 {
+        font-size: 60px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .hero span {
+        color: #ff2b2b;
+      }
+
+      .btn {
+        margin-top: 25px;
+        padding: 15px 35px;
+        border: none;
+        background: #ff2b2b;
+        color: white;
+        border-radius: 50px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+
+      .btn:hover {
+        background: white;
+        color: #ff2b2b;
+        transform: scale(1.05);
+      }
+
+      .container {
+        width: 92%;
+        max-width: 1300px;
+        margin: auto;
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 38px;
+        margin-bottom: 30px;
+        color: #ff2b2b;
+        border-left: 5px solid #ff2b2b;
+        padding-left: 15px;
+      }
+
+      /* ================= GRID ================= */
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+
+      .card {
+        background: #161616;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid #2c2c2c;
+        transition: 0.4s;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.08);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: #ff2b2b;
+        box-shadow: 0 0 25px rgba(255, 0, 0, 0.25);
+      }
+
+      .card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 22px;
+      }
+
+      .card-content h3 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .desc {
+        color: #cfcfcf;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .price {
+        color: #ff2b2b;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      /* ================= DRINKS ================= */
+
+      .drinks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .drink-card {
+        background: #161616;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #2c2c2c;
+        transition: 0.4s;
+      }
+      .drink-card1 {
+        margin-left: 4%;
+        max-width:30%;
+        background: #161616;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #2c2c2c;
+        transition: 0.4s;
+      }
+      .drink-card1:hover {
+        transform: translateY(-8px);
+        border-color: #ff2b2b;
+      }
+
+      .drink-card:hover {
+        transform: translateY(-8px);
+        border-color: #ff2b2b;
+      }
+
+      .drink-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .drink-content {
+        padding: 20px;
+      }
+
+      .drink-content h3 {
+        color: #ff2b2b;
+        margin-bottom: 12px;
+        font-size: 25px;
+      }
+
+      .drink-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #2c2c2c;
+        font-size: 18px;
+      }
+
+      .drink-item:last-child {
+        border-bottom: none;
+      }
+
+      /* ================= FOOTER ================= */
+
+      footer {
+        background: #000;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 3px solid #ff2b2b;
+      }
+
+      footer h2 {
+        font-size: 35px;
+        color: #ff2b2b;
+        margin-bottom: 10px;
+      }
+
+      footer p {
+        color: #ccc;
+        margin: 6px 0;
+      }
+
+      /* ================= RESPONSIVO ================= */
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 40px;
+        }
+        .drink-card1 {
+         max-width: 90%;
+        }
+        .hero h2 {
+          font-size: 38px;
+        }
+
+        .section-title {
+          font-size: 30px;
+        }
+
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <header>
+      <img alt="" src="Chat.png" class="logo" />
+
+      <h1>GRILLS BC</h1>
+
+      <p class="slogan">O MOLHO DO FUTURO 🔥</p>
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Sabor que <span>Marca!</span></h2>
+
+       <button class="btn"
+onclick="window.open('https://wa.me/258871028642?text=Gostaria%20de%20fazer%20um%20pedido', '_blank')">
+  Fazer Pedido
+</button>
+      </div>
+    </section>
+
+    <!-- ================= CONTAINER ================= -->
+
+    <div class="container">
+      <!-- ================= BURGERS ================= -->
+
+      <h2 class="section-title">🍔 Sandes & Burgers</h2>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img alt=""
+            src="tsoka daqui.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Tsoka Daki</h3>
+
+            <p class="desc">
+              Pão com ovo, rachel, cebola empanada e batatas crocantes.
+            </p>
+
+            <p class="price">140 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="bacon_burger_-_01.webp"
+          />
+
+          <div class="card-content">
+            <h3>Hambúrguer Simples</h3>
+
+            <p class="desc">
+              Carne grelhada, queijo derretido e molho especial da casa.
+            </p>
+
+            <p class="price">130 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="espetacular-hamburguer-com-ovo-queijo-alface-bacon-e-tomate_449839-20324.jpg"
+          />
+
+          <div class="card-content">
+            <h3>Hambúrguer Completo</h3>
+
+            <p class="desc">
+              Hambúrguer premium com ovo, queijo, bacon e vegetais frescos.
+            </p>
+
+            <p class="price">170 Mts</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Dose Batatas</h2>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img alt=""
+            src="dosePequenas.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Dose Pequena</h3>
+
+            <p class="desc">
+              Batatas fritas crocantes servidas com sal e molho especial.
+            </p>
+
+            <p class="price">60 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="Dose Media.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Dose Medias</h3>
+
+            <p class="desc">
+              Porção média ideal para acompanhar qualquer refeição.
+            </p>
+
+            <p class="price">80 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="grandes.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Dose Grande</h3>
+
+            <p class="desc">
+              Dose familiar de batatas crocantes e douradas.
+            </p>
+
+            <p class="price">135 Mts</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ================= REFEIÇÕES ================= -->
+
+      <h2 class="section-title">🍛 Refeições da Semana</h2>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img
+            src="frango-de-churrasco-com.jpg"
+          />
+
+          <div class="card-content">
+            <h3>Segunda - Frango Grelhado</h3>
+
+            <p class="desc">
+              Frango grelhado no carvão acompanhado de arroz e batatas douradas.
+            </p>
+
+            <p class="price">150 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="prato-de-peixe-frito-com-arroz-e-salada-1e10aq.webp"
+          />
+
+          <div class="card-content">
+            <h3>Terça - Peixe Grelhado</h3>
+
+            <p class="desc">
+              Peixe fresco grelhado servido com legumes salteados e arroz.
+            </p>
+
+            <p class="price">150 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="feijoada-brasileira.webp"
+          />
+
+          <div class="card-content">
+            <h3>Quarta - Feijoada</h3>
+
+            <p class="desc">
+              Feijoada rica e saborosa preparada com carnes selecionadas.
+            </p>
+
+            <p class="price">150 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            alt=""
+            src="Vaca-3.jpeg"
+          />
+
+          <div class="card-content">
+            <h3>Quinta - Guisado de Vaca</h3>
+
+            <p class="desc">
+              Carne de vaca cozinhada lentamente com molho especial da casa.
+            </p>
+
+            <p class="price">150 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            alt=""
+            src="guisado-de-frango.jpg"
+          />
+
+          <div class="card-content">
+            <h3>Sexta - Guisado de Frango</h3>
+
+            <p class="desc">
+              Guisado de frango cremoso acompanhado de arroz e salada fresca.
+            </p>
+
+            <p class="price">150 Mts</p>
+          </div>
+        </div>
+      </div>
+
+
+      <h2 class="section-title">Sopas</h2>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img
+            src="soupa de feijao.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Sopa de feijao</h3>
+
+            <p class="desc">
+              Sopa caseira com frango desfiado e temperos especiais.
+            </p>
+
+            <p class="price">70 Mts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img alt=""
+            src="sopa de legumes.jfif"
+          />
+
+          <div class="card-content">
+            <h3>Sopa de legumes </h3>
+
+            <p class="desc">
+              Sopa quente e nutritiva com legumes frescos da época
+            </p>
+
+            <p class="price">55 Mts</p>
+          </div>
+        </div>
+
+      </div>
+
+
+       
+
+      <!-- ================= BEBIDAS ================= -->
+
+      <h2 class="section-title">🥤 Bebidas & Sumos</h2>
+
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <img alt=""
+            src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=1200&auto=format&fit=crop"
+          />
+
+          <div class="drink-content">
+            <h3>Refrescos</h3>
+
+            <div class="drink-item">
+              <span>Refresco Garrafa</span>
+              <strong>25 Mts</strong>
+            </div>
+
+            <div class="drink-item">
+              <span>Refresco Lata</span>
+              <strong>50 Mts</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="drink-card">
+          <img alt=""
+            src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=1200&auto=format&fit=crop"
+          />
+
+          <div class="drink-content">
+            <h3>Águas</h3>
+
+            <div class="drink-item">
+              <span>Água Pequena</span>
+              <strong>25 Mts</strong>
+            </div>
+
+            <div class="drink-item">
+              <span>Água Grande</span>
+              <strong>50 Mts</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="drink-card">
+          <img alt=""
+            src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?q=80&w=1200&auto=format&fit=crop"
+          />
+
+          <div class="drink-content">
+            <h3>Sumos</h3>
+
+            <div class="drink-item">
+              <span>Cappy Pequeno</span>
+              <strong>35 Mts</strong>
+            </div>
+
+            <div class="drink-item">
+              <span>Cappy Lata</span>
+              <strong>60 Mts</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drink-card1">
+          <img alt="" style=" width: 100%; text-align:center;"
+            src="compal.jfif"
+          />
+
+          <div class="drink-content">
+            <h3>Sumos</h3>
+
+            
+            <div class="drink-item">
+              <span>Compal 500ml</span>
+              <strong>60 Mts</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br> <br><h2 class="section-title">  Sabados dos Braais</h2>
+
+    <div class="drinks-grid">
+        <div class="drink-card">
+          <img alt=""
+            src="frangosBraai.jfif"
+          />
+
+          <div class="drink-content">
+           <h3>Frango Assado</h3>
+
+            
+          </div>
+        </div>
+
+        <div class="drink-card">
+          <img alt=""
+            src="carne de porco.jfif"
+          />
+
+          <div class="drink-content">
+            <h3>Carne de Porco</h3>
+
+           
+          </div>
+        </div>
+
+        <div class="drink-card">
+          <img alt=""
+            src="worse.jfif"
+          />
+
+          <div class="drink-content">
+            <h3>Worse</h3>
+
+          </div>
+        </div>
+
+
+        <div class="drink-card">
+          <img alt=""
+            src="babalaza.jfif"
+          />
+
+          <div class="drink-content">
+            <h3>Babalaza</h3>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <h2>GRILLS BC 🔥</h2>
+
+    
+      <a style="color:#ff2b2b; text-decoration:none; font-weight:bold;" href="https://maps.app.goo.gl/XDYSVto7RFSs31Mz7" target="_blank">
+
+  Onde Estamos Localizados 📍 
+</a>
+ 
+     <p>
+  <a href="tel:+258871028642" 
+     style="color:#ff2b2b; text-decoration:none; font-weight:bold;">
+     Fale connosco: +258 87 102 8642
+  </a>
+
+  <br><br><a href="https://wa.me/258871028642"
+   target="_blank"
+   style="
+     display:inline-box;
+     align-items:center;text-align:center;
+     gap:10px;
+     color:#fff;
+     text-decoration:none;
+     font-size:16px;
+     padding:10px 18px;
+     border:1px solid #25D366;
+     border-radius:30px;
+     background:rgba(37, 211, 102, 0.10);
+     transition:0.3s ease;
+     width:fit-content;
+   "
+   onmouseover="this.style.background='#25D366'; this.style.transform='scale(1.05)'"
+   onmouseout="this.style.background='rgba(37, 211, 102, 0.10)'; this.style.transform='scale(1)'"
+>
+  <img  alt="" src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+       style="width:20px; height:20px;" />
+  WhatsApp
+</a>
+</p>
+ <br><br> <p>Maputo - Moçambique</p>
+     <div style="
+  margin-top:25px;
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+  border-top:1px solid #222;
+  padding-top:1px;
+">
+
+  © 2026 GRILLS BC. Todos os direitos reservados.
+</div>
+
+
+     
+    </footer>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+     // function mostrarMensagem() {
+     //   alert("🔥 Pedido recebido! Obrigado por escolher a GRILLS BC.");
+     //s }
+    </script>
+  </body>
+</html>
